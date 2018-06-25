@@ -1,6 +1,5 @@
 # Hola!
 Bienvenidos a la pseudo-guía, ELI5 (Explain Like I'm 5) de GitHub!
-Also, la guía es para Windows, así que si tienen Mac, sorry; si tienen Linux, probablemente sepan más de Git que yo!
 
 Si no se ven bien las imágenes, click derecho -> abrir en una nueva pestaña
 
