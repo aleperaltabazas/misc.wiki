@@ -1,4 +1,4 @@
-# Hola!
+# Yet, Another Git Guide
 Bienvenidos a la pseudo-guía, ELI5 (Explain Like I'm 5) de GitHub!
 
 Si no se ven bien las imágenes, click derecho -> abrir en una nueva pestaña
