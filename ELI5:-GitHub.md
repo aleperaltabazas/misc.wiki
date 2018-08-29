@@ -1,16 +1,15 @@
 # Yet, Another Git Guide
-Bienvenidos a la pseudo-guía, ELI5 (Explain Like I'm 5) de GitHub!
+Bienvenidos a la pseudo-guía, ELI5 (Explain Like I'm 5) de Git(Hub)!
 
 Si no se ven bien las imágenes, click derecho -> abrir en una nueva pestaña
 
 Primero lo primero, hay que bajarse Git (en caso que no sea obvio), que si no lo hicieron, pueden hacerlo desde [acá](https://git-scm.com/), se bajan el x32 o x64, según corresponda a su PC. Una vez que se bajó el ejecutable, lo ejecutan y voila, tienen Git en la PC.
-
-Repositorio = repo porque paja escribir todo.
+Obviamente, eso es para Windows. Caso Linux, abrimos una terminal y escribimos `sudo apt-get install git` (y podemos tirar un `sudo apt-get update`, ya que estamos). En Mac... no sé, pero googlié y me apareció `brew install git`. Confío en que sea así.
 
 ## Clonando un repo
 
-Queremos bajar/clonar un repositorio. Para eso, necesitamos dos cosas: una carpeta que (preferentemente) no tenga ningún _remote_ ya agregado, y un repositorio en GitHub. Un remote es una palabra linda para referirnos a un repositorio que no está localizado en nuestra PC, donde se guarde el código. 
-Volviendo, para lo primero, hacemos click derecho en cualquier lado (que no sea archivo ni carpeta) estando parados dentro de la carpeta que queremos que contenga el repositorio. Entre la barra de opciones debería figurar una "Git Bash here". 
+Queremos bajar/clonar un repositorio. Para eso, necesitamos dos cosas: una carpeta que (preferentemente) no tenga ningún _remote_ ya agregado, y un repositorio en GitHub. Un remote es una palabra linda para referirnos a un repositorio que, justamente, es remoto.
+En fin, para trabajar con Git necesitamos una consola. Para abrirla desde Windows, hacemos click derecho en cualquier lado (que no sea archivo ni carpeta) estando parados dentro de la carpeta que queremos que contenga el repositorio. Entre la barra de opciones debería figurar una "Git Bash here". 
 
 ![](https://i.imgur.com/SdNglB2.png)
 
@@ -34,9 +33,9 @@ Ahora, si se meten en la carpeta que se acaba de crear y chequean con git remote
 
 Eso significa que el repositorio está configurado piola y cuando hagan un pull y push va a ir a ese repo.
 
-## Pará, pará, pará... Qué mierda es un push y un pull?
+## Pará, pará, pará... Qué es un push y un pull?
 
-Básicamente, un _push_ es subir un archivo al repo remoto, mientras que un pull es actualizar el repo local. Así que, vamos por partes!
+Básicamente, un _push_ es subir un archivo al repo remoto, mientras que un _pull_ es actualizar el repo local. Así que, vamos por partes!
 
 # El push
 
@@ -50,23 +49,41 @@ Volviendo! En principio, acá hay un solo archivo (el README), ¿pero qué pasa 
 
 ![](https://i.imgur.com/NAPQ7b3.png)
 
-Ahora tenemos dos archivos, el README ya está en el remote, mientras que el txt no. Hasta acá, está todo, pero lamentablemente, GitHub no es piola y no te lo actualiza automáticamente, así que lo tenemos que hacer manual. Entonces, abrimos la consola Bash de nuevo, y escribimos `git status`. La respuesta debería ser  
+Ahora tenemos dos archivos, el README, que ya está en el remote, y el txt, que solo está en el local. Git funciona con un sistema de _commits_, así que para que Git sepa que tiene que subir los archivos, tenemos que hacer los commits. ¿Qué es un commit? A eso vamos. 
+
+Abrimos la consola Bash de nuevo, y escribimos `git status`. La respuesta debería ser  
 
 ![](https://i.imgur.com/JCOB37c.png)
 
-Importante: es necesario que nuestro branch está al día con el repositorio original, porque puede traer problemas, pero no tenemos que preocuparnos de eso por ahora. Lo importante acá, es que nos está diciendo que untxtcopado.txt (que debería aparecer en rojo), no está en el repositorio de GitHub, y que tampoco lo estamos subiendo! Para subirlo, escribimos `git add untxtcopado.txt`. Si chequeamos con git status, ahora debería aparecer  
+Que esté en rojo significa que Git actualmente no está _trackeando_ esos archivos, así que cuando yo commitee, esos archivos en rojo no van a ser incorporados al remoto.
+Para añadir el archivo y que Git empiece a trackearlo, le decimos `git add untxtcopado.txt`. Si tiramos ahora un git status, debería aparecer.
 
 ![](https://i.imgur.com/f3x2O1K.png)
 
-**Nota:** lo más probable es que tengamos que trabajar con más de un archivo, y si tenemos que estar haciendo `git add unArchivo` por cada archivo, nos volvemos locos. No solo es una paja, es poco práctico. Para eso, Git en toda su gloria™, nos trae
+**Nota**: en el caso que estemos trabajando con varios archivos, con varios subdirectorios con sus archivos, estar agregando uno por uno es un poco tedioso y creería que toma tiempo. Por eso, recomiendo que usen `git add .`. Hay variantes como `git add --all`, o `git add *`. No me voy a meter en detalle sobre cada uno (pero cuando cursen SSOO van a entender por qué el . y el *), pueden usar el que quieran, yo recomiendo el .
 
-`git add .`
+Retomando; untxtcopado.txt ahora debería figurar en verde. El texto verde nos indica ahora que Git _sí_ está trackeando esos archivos, y están listos para ser commiteados. Y ahora sí, ¿qué es un commit? Bueno, el diccionario lo define como una transacción de cambios permanentes que no se puede deshacer. 
 
-Esto lo que hace, es agregar toooooooooooooodooooooooooos los archivos del repositorio local al commit, con una sola línea. Está genial.
+![](https://thumbs.gfycat.com/ImpureLikableArmadillo-size_restricted.gif)
 
-Retomando; untxtcopado.txt ahora debería figurar en verde. Esto nos indica que untxtcopado.txt está listo para _committearse_ (o sea, subirlo). Lo queremos subir, así que le ponemos en el Bash `git commit -m "tuMensaje"`. En tuMensaje, escribís los cambios que hiciste, o lo que sea que estés agregando al repo en GitHub. Una vez que commiteamos, tenemos que hacer el _push_ `git push origin HEAD`
+Que no se puede deshacer
+###### Nota: no sé si se puede deshacer o no, creería que no. Era solo para hacer este chiste.
+
+Un commit es un conjunto de cambios que están listos para hacerse. Un commit puede incluir varias cosas, como agregar archivos, borrar, modificar, etc. La idea del commit es, una vez que terminaste de trabajar (o hiciste un trabajo significativo), tengas un punto, o una línea donde pararte para el futuro. Ya vamos a ver un poquito más adelante las ventajas que tienen los commits.
+Para hacer un commit, tenemos que tener cambios hechos (o sea, al tirar git status tendría que aparecer al menos un (1) archivo en verde), y escribimos `git commit -m "tu mensaje". El mensaje debería contar un poco cuáles son los cambios que se están haciendo.
+
+Ya tenemos un commit, ¡ya casi llegamos al push! Un push puede tener varios commits. Una buena práctica es commitear a medida que uno va trabajando, y hace un proceso significativo (agregar una nueva funcionalidad que ande). La ventaja de trabajar de esta manera es que si necesitás deshacer cambios, pero no todos, es más fácil volver a un commit en el cual las cosas andaban. 
+Por ejemplo, hiciste 7 commits, y anda todo perfecto. Empezás a laburar de vuelta, y se te rompe todo. Como sabés que commiteaste, y tus cambios funcionando están guardados, decidís deshacer todos tus últimos cambios (`git reset`).
+Ahora, si no hacías esos 7 commits, y trabajabas todo de una haciendo solo un commit, llegaste a desarrollar lo mismo funcionando, y de repente se te rompe. Si usas el reset, perdiste _todos_ tus cambios. Si no, tenés que volverte loco tratando de arreglar y/o borrar las cosas nuevas sin saber exactamente dónde, cómo y por qué rompe. Y te pones a putear porque tenés que hacer todo de vuelta.
+
+Este último segmente fue un poco de catarsis, pero puede pasar, así que por eso se recomienda trabajar con commits pequeños.
+Eeeeeen fin, para subir los commits, escribimos `git push origin HEAD`. Los dos parámetros del push son
+*`origin`: el remoto a donde subir
+*`HEAD`: la branch a cual subir.
 
 ![](https://i.imgur.com/Eb7BelJ.png)
+
+Por cuestiones de simplicidad, no voy a explicar qué es una branch. Primero
 
 # El pull
 
