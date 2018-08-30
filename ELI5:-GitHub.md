@@ -1,19 +1,24 @@
 # Yet, Another Git Guide
 Bienvenidos a la pseudo-guía, ELI5 (Explain Like I'm 5) de Git(Hub)!
 
-Si no se ven bien las imágenes, click derecho -> abrir en una nueva pestaña
-
 Primero lo primero, hay que bajarse Git (en caso que no sea obvio), que si no lo hicieron, pueden hacerlo desde [acá](https://git-scm.com/), se bajan el x32 o x64, según corresponda a su PC. Una vez que se bajó el ejecutable, lo ejecutan y voila, tienen Git en la PC.
-Obviamente, eso es para Windows. Caso Linux, abrimos una terminal y escribimos `sudo apt-get install git` (y podemos tirar un `sudo apt-get update`, ya que estamos). En Mac... no sé, pero googlié y me apareció `brew install git`. Confío en que sea así.
+Obviamente, eso es para Windows. Caso Linux, abrimos una terminal y escribimos `sudo apt-get install git` (y podemos tirar un `sudo apt-get update`, ya que estamos). En Mac... no sé, pero busqué en google y me apareció `brew install git`. Confío en que sea así.
 
-## Clonando un repo
+## Índice
+1. [Cómo clonar un repo](#clonar_repo) 
+   1. [El push](#push)
+   2. [El pull](#pull)
+      1. [El merge](#merge)
+2. [Cómo crear un repo](#crear_repo)
 
-Queremos bajar/clonar un repositorio. Para eso, necesitamos dos cosas: una carpeta que (preferentemente) no tenga ningún _remote_ ya agregado, y un repositorio en GitHub. Un remote es una palabra linda para referirnos a un repositorio que, justamente, es remoto.
+# <a name="clonar_repo"></a>Clonando un repo
+
+Queremos clonar un repositorio. Para eso, necesitamos dos cosas: una carpeta que (preferentemente) no tenga ningún _remote_ ya agregado, y un repositorio en GitHub. Un remote es una palabra linda para referirnos a un repositorio que, justamente, es remoto.
 En fin, para trabajar con Git necesitamos una consola. Para abrirla desde Windows, hacemos click derecho en cualquier lado (que no sea archivo ni carpeta) estando parados dentro de la carpeta que queremos que contenga el repositorio. Entre la barra de opciones debería figurar una "Git Bash here". 
 
 ![](https://i.imgur.com/SdNglB2.png)
 
-esto nos abre una consola, la consola _Bash_, que recibe los comandos de Git. Para ver qué comandos hay disponibles se puede hacer `git --help` y chusmear todo, pero lo importante ahora es ver los repositorios. Para eso, escribimos `git remote -v`, que nos indica toooooooooooooodos los remotes que hay en esa carpeta (o nada, si no hay ninguno). ¿Por qué no quiero que haya ningún remote en esta carpeta? Por ahora, para mantener las cosas simples. De mi experiencia personal, se me rompieron las cosas varias veces por tener varios remotes. Si probamos el comando anterior, deberíamos ver algo así:
+esto nos abre una consola, la consola _Bash_, que recibe los comandos Bash<sup>[1](#ref1)</sup>, y, por consecuencia, de Git. Para ver qué comandos hay disponibles se puede hacer `git --help` y chusmear todo, pero lo importante ahora es ver los repositorios. Para eso, escribimos `git remote -v`, que nos indica toooooooooooooodos los remotes que hay en esa carpeta (o nada, si no hay ninguno). ¿Por qué no quiero que haya ningún remote en esta carpeta? Por ahora, para mantener las cosas simples. De mi experiencia personal, se me rompieron las cosas varias veces por tener varios remotes. Si probamos el comando anterior, deberíamos ver algo así:
 
 ![](https://i.imgur.com/15IWpGp.png)
 
@@ -33,15 +38,15 @@ Ahora, si se meten en la carpeta que se acaba de crear y chequean con git remote
 
 Eso significa que el repositorio está configurado piola y cuando hagan un pull y push va a ir a ese repo.
 
-## Pará, pará, pará... Qué es un push y un pull?
+## ¿Qué es un pull y push?
 
-Básicamente, un _push_ es subir un archivo al repo remoto, mientras que un _pull_ es actualizar el repo local. Así que, vamos por partes!
+Básicamente, un _push_ es actualizar el repo remoto, mientras que un _pull_ es actualizar el repo local. Así que, vamos por partes!
 
-# El push
+### <a name="push"></a>El push
 
 Ya sabemos cómo clonar un repositorio a la PC, pero ahora también queremos mostrarle al mundo lo que hacemos. Para eso, nos paramos **adentro** de la carpeta que se acaba de crear. Si se clonaron el repositorio anterior, tendrían que tener una carpeta llamada un-repo-copado.
 
-**Nota: **A modo de ilustración, voy a mostrar como yo cargo un archivo al repo, así que si se clonan el repo, tendrían 2 archivos y no uno, como se ve en las imágenes. Para hacer de cuenta que estamos trabajando desde otra PC, el push lo voy a hacer desde otra carpeta (o sea, cloné dos veces el repo en mi PC).
+**Nota: ** a modo ilustratico, voy a mostrar como cargo un archivo al repo, así que si se clonan el repo, tendrían 2 archivos y no uno, como se ve en las imágenes. Para hacer de cuenta que estamos trabajando desde otra PC, el push lo voy a hacer desde otra carpeta (o sea, cloné dos veces el repo en mi PC).
 
 Actualmente, el remote y el repo local están sincronizados, hay la misma cantidad de archivos y además estos archivos son **idénticos**. La ventaja de Git es que nos permite trabajar con código versionado. O sea, que puedo tener dos archivos con el mismo nombre, pero si tiene algunas líneas cambiadas localmente, el remoto y el local no estarían sincronizados. Además, podemos ver en GitHub el código anterior, caso que si se nos rompe todo podemos volver a una versión más antigua, donde todo todavía era lindo!
 
@@ -64,9 +69,10 @@ Para añadir el archivo y que Git empiece a trackearlo, le decimos `git add untx
 
 Retomando; untxtcopado.txt ahora debería figurar en verde. El texto verde nos indica ahora que Git _sí_ está trackeando esos archivos, y están listos para ser commiteados. Y ahora sí, ¿qué es un commit? Bueno, el diccionario lo define como una transacción de cambios permanentes que no se puede deshacer. 
 
+Que no se puede deshacer
+
 ![](https://thumbs.gfycat.com/ImpureLikableArmadillo-size_restricted.gif)
 
-Que no se puede deshacer
 ###### Nota: no sé si se puede deshacer o no, creería que no. Era solo para hacer este chiste.
 
 Un commit es un conjunto de cambios que están listos para hacerse. Un commit puede incluir varias cosas, como agregar archivos, borrar, modificar, etc. La idea del commit es, una vez que terminaste de trabajar (o hiciste un trabajo significativo), tengas un punto, o una línea donde pararte para el futuro. Ya vamos a ver un poquito más adelante las ventajas que tienen los commits.
@@ -78,41 +84,75 @@ Ahora, si no hacías esos 7 commits, y trabajabas todo de una haciendo solo un c
 
 Este último segmente fue un poco de catarsis, pero puede pasar, así que por eso se recomienda trabajar con commits pequeños.
 Eeeeeen fin, para subir los commits, escribimos `git push origin HEAD`. Los dos parámetros del push son
-*`origin`: el remoto a donde subir
-*`HEAD`: la branch a cual subir.
+ * `origin`: el remoto a donde subir
+ * `HEAD`: la branch<sup>[2](#ref2)</sup> a cual subir.
 
 ![](https://i.imgur.com/Eb7BelJ.png)
 
-Por cuestiones de simplicidad, no voy a explicar qué es una branch. Primero
+### <a name="pull"></a>El pull
 
-# El pull
+No sé si lo dije previamente, pero Git es una herramienta para compartir código versionado. Y como compartimos el código, varias personas pueden tocar un repo en distintos momentos. Además, el repo local no se actualiza automáticamente, hay que hacerlo manualmente. Si esto es bueno o no es discutible, pero lo importante acá es que tenemos que actualizar el repo local para seguir trabajando sin problemas.
+Para ello, usamos el comando `git pull`, que actualiza el repo local con los cambios hechos en el repo remoto.
 
-Si quieren cópense y suban archivos al repo ese. O no. No soy su quién para decirles qué hacer.
+![](https://i.imgur.com/PNwkovK.png)
 
-### asd hasta acá llegué
+Ya está, así de simple. ¿Qué, esperaban algo más? Ah, bueno sí, pueden pasar cosas feas con el pull...
 
-## Quiero hacer mi propio repositorio con mujerzuelas y juegos de azar
+#### <a name="merge"></a>El merge
 
-Me gusta como pensás.
+Citando lo que dije antes "...lo importante acá es que **tenemos que actualizar el repo local para seguir trabajando sin problemas**". Hago énfasis en esa frase para referirme a la siguiente situación.
+Trabajaste, hiciste varios commits, y ya terminaste por hoy así que decís "uy, que bueno che, ahora solo pusheo y a otra". Pero te olvidaste de pullear, y cuando hacés push, git te dice
 
-Bien, hasta acá vimos cómo trabajar con repositorios que nos ~robamos~ invitaron a colaborar. Pero también podemos tener ambición y crear repositorios nuestros, propios. Nos vamos a la[página principal de GitHub](https://github.com/) y clickeamos en New Repository. Le ponemos un nombre piola a nuestro repo (algo como "un repo copado"), si queremos le ponemos una descripción, configuramos la privacidad (**nota:** por default, es todo público, pero podés [pedir acá](https://education.github.com/pack) tu GitHub para estudiantes que te da repositorios privados hasta 2 años). 
+```
+$ git push origin HEAD
+To https://github.com/aleperaltabazas/un-repo-copado
+ ! [rejected]        HEAD -> master (fetch first)
+error: failed to push some refs to 'https://github.com/aleperaltabazas/un-repo-copado'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
 
-Pará! Todavía no hagas click en Create repository! Si te fijás, un poquito más arriba dice junto a un checkbox  
-> Initialize this repository with a README  
-> This will let you immediately clone the repository to your computer. Skip this step if you’re importing an existing repository.
+"Ah, claro, me olvidé de pullear", decís. Bueno, entonces tirás un `gt pull`, no big deal. 
 
-Si pensás que sos groso con Git, tildala y cloná el repositorio en tu PC directamente (ya a esta altura deberías estar _re_ canchero, eh). Si no, dejala destildada y crealo. Te van a aparecer 4 setups diferentes. El que queremos nosotros es el segundo. 
+Estamos en presencia de un merge.
 
-Creamos una carpeta nueva en algún lugar, y empezamos a copiar las líneas en la consola Bash en esa carpeta. Y listo, ahora esa carpeta es nuestro local del repositorio que recién creamos.
+Acá pueden pasar dos cosas. La menos mala, no tocaste ninguno de los archivos modificados del remoto (o sea, hay dos archivos A y B, vos trabajaste en el archivo A, alguien modificó el archivo B y ahora tenés que pullear esos cambios), entonces Git solo te va a pedir que pongas un mensaje justificando el merge (es un commit más). 
+La mala de verdad, los tocaste archivos que también modificaron el remoto, entonces vas a tener un **merge conflict**</a><sup>[3](#ref3)</sup>.
 
-¿Qué diferencia tiene entre hacerlo de la primer manera que de la segunda? De la primer forma, vos estás bajando el repositorio en una carpeta nueva que va a tener el mismo nombre. En cambio, de la segunda forma vos estás creando un repositorio local para después subirlo, por lo que la carpeta va a tener el nombre que le hayas dado. Por esto, la segunda forma resulta más conveniente si ya tenés cosas ya trabajadas, cosa que creás el repo local y después se sube todo, mientras que de la otra manera te creás una nueva carpeta y te ahorras un par de clicks, además dejando la carpeta esa para el proyecto.
+```
+$ git pull
+remote: Counting objects: 126, done.
+remote: Compressing objects: 100% (77/77), done.
+remote: Total 126 (delta 56), reused 113 (delta 46), pack-reused 0
+Receiving objects: 100% (126/126), 12.56 KiB | 321.00 KiB/s, done.
+Resolving deltas: 100% (56/56), completed with 10 local objects.
+From https://github.com/aleperaltabazas/un-repo-copado
+ + 77c42e1...d0ca9b3 master     -> origin/master  (forced update)
+Auto-merging launch
+CONFLICT (content): Merge conflict in launch
+```
 
-¿Y qué puedo hacer con este repo que me acabo de hacer? Lo que quieras. Si querés, podes invitar a gente a colaborar con tu proyecto. Para eso, vas al repositorio que creaste -> click en settings -> click en collaborators en la barra a la izquierda. Para agregar a tus ~amigos~ colegas, tenés que invitarlos por usuario. Y ellos tienen que aceptar. Si no se quieren mutamente, no van a poder trabajar juntos
+Un merge conflict es una situación bastante... ¿interesante? La verdad que no hay forma de endulzarlo: es una situación horrible. Te escribe por todos lados cosas así
 
-## Eso fue todo
+```
+<<<<<<< HEAD
+cd ~/CompReemp/
+chmod u+x *.rmp
+=======
+cd ~/Prueba2/
+chmod u+x *.reemp
+>>>>>>> d0ca9b3e32f36ea9d70a02e1057c4a0663359422
+```
 
-Creo.
+No hay una forma linda de resolver un merge conflict; tampoco es algo tan difícil. Una opción es trabajar con una branch alterna. Hay otras formas, feas, poco profesionales que preferiría no revelar, pero consiste en, en pocas palabras, hacer un backup de los archivos locales y volver a clonar el repo.
 
-Espero que no me haya faltado nada.
+# <a name="crear_repo"></a> Cómo crear un repo
 
-En realidad me faltaron bocha de cosas. Yo no se un joraca de Git, nomás les comparto lo que aprendí entre romper, borrar y hacer lo que **no** había que hacer. Si tienen dudas siempre pueden consultar [la guía de Fede](https://github.com/fedescarpa/example/wiki), que probablemente esté mejor que la mía. Nomás quería dejarles esto que aprendí yo de Git.
+<a name="ref1"></a> [1]: para mayor profundidad respecto a comandos Bash, pueden referirse a la [guía de Fede](https://github.com/fedescarpa/example/wiki/Bash-101 "Bash 101"), o simplemente buscar en google "how to do X from bash terminal".
+
+<a name="ref2"></a> [2]: para mayor información sobre branches: https://git-scm.com/book/en/v1/Git-Branching-What-a-Branch-Is
+
+<a name="ref3"></a> [3]: esto no es necesariamente cierto. El merge conflict en realidad se da cuando tanto el remoto como el local tocaron la _misma línea_ de un archivo. ¿Cómo sabe Git con que línea quedarse? La cosa es que si en el remoto y el local se tocó el mismo archivo, pero en líneas diferentes, **no** hay merge conflict, solo merge.
