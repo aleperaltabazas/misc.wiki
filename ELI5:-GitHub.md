@@ -10,6 +10,7 @@ Obviamente, eso es para Windows. Caso Linux, abrimos una terminal y escribimos `
    2. [El pull](#pull)
       1. [El merge](#merge)
 2. [Cómo crear un repo](#crear_repo)
+3. [Referencias](#referencias)
 
 # <a name="clonar_repo"></a>Clonando un repo
 
@@ -151,8 +152,32 @@ No hay una forma linda de resolver un merge conflict; tampoco es algo tan difíc
 
 # <a name="crear_repo"></a> Cómo crear un repo
 
+Hasta acá estuvimos trabajando con un repo que alguien nos dio, un repo ya existente. Pero también podremos querer crear nuestros propios repos, para otros proyectos o lo que sea.  El punto es que queremos crear un repo. Bueno, es simple, vamos a https://github.com, si no tenemos la sesión iniciada lo hacemos, y hacemos click en "new repository". Nos va a pedir que le pongamos un nombre al repo - asegurate que sea un nombre copado, pero no muy largo! Después te va a dar paja escribir todo. Si querés le ponés descripción, si no, no. Luego, elegimos si queremos que el repo sea público o privado<sup>[4](#ref4)</sup>. Finalmente, hay una checkbox preguntando si queremos inicializar el repo con un README. Por ahora vamos a dejarla desmarcada, pero ya vamos a ver qué hace marcar esta caja.
+
+![](https://i.imgur.com/EtGvnIy.png)
+
+Ahora que ya hicimos todo esto nos va a llevar a nuestro repo, pero como no tiene _nada_, nos va a dar 4 opciones para empezar a cargar archivos. Queremos elegir la segunda.
+
+![](https://i.imgur.com/Xv4JWSr.png)
+
+Desde acá la cosa es bastante simple, es cuestión de copiar y pegar los comandos que dice, de forma secuencial, y listo, creamos un repo que tiene un solo archivo, el README. Ya podemos usar `git clone`, `git push`, etc.
+
+Volviendo a la cajita del README. Si marcamos esta cajita, GitHub ya hace todo este proceso, pero de forma remota, así que en vez de tener que hacer estos pasos, simplemente clonamos el repo (que va a tener un solo archivo, el README). ¿Ventaja de esto? Ahorra 1 minuto de tiempo, ponele, en tipear todo. Además, si creamos un proyecto en esa carpeta, ya tengo un repo preparado para trackear los archivos del proyecto. ¿Desventajas? Si ya tengo un proyecto creado y quiero subirlo a Git, tendría que crear un proyecto nuevo en el repo clonado e importar el viejo (creo que copiar no sirve por unas cuestiones de metadata).
+
+# Eso fue todo
+
+Creo.
+
+Git tiene muchos más comandos, pero esto es lo básico y más usado. Siempre son más que libres de seguir investigando sobre la magia en internet.
+
+***
+
+### <a name="referencias"></a> Referencias
+
 <a name="ref1"></a> [1]: para mayor profundidad respecto a comandos Bash, pueden referirse a la [guía de Fede](https://github.com/fedescarpa/example/wiki/Bash-101 "Bash 101"), o simplemente buscar en google "how to do X from bash terminal".
 
 <a name="ref2"></a> [2]: para mayor información sobre branches: https://git-scm.com/book/en/v1/Git-Branching-What-a-Branch-Is
 
 <a name="ref3"></a> [3]: esto no es necesariamente cierto. El merge conflict en realidad se da cuando tanto el remoto como el local tocaron la _misma línea_ de un archivo. ¿Cómo sabe Git con que línea quedarse? La cosa es que si en el remoto y el local se tocó el mismo archivo, pero en líneas diferentes, **no** hay merge conflict, solo merge.
+
+<a name="ref4"></a> [4]: GitHub tiene un pack estudiantil que pueden pedir [acá](https://education.github.com/pack) con el mail estudiantil, que les da acceso a repos privados gratis por dos años y no se que otra cosa. Pueden pedirlo ahora o cuando mejor les parezca.
