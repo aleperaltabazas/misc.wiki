@@ -47,7 +47,7 @@ Básicamente, un _push_ es actualizar el repo remoto, mientras que un _pull_ es 
 
 Ya sabemos cómo clonar un repositorio a la PC, pero ahora también queremos mostrarle al mundo lo que hacemos. Para eso, nos paramos **adentro** de la carpeta que se acaba de crear. Si se clonaron el repositorio anterior, tendrían que tener una carpeta llamada un-repo-copado.
 
-**Nota: ** a modo ilustratico, voy a mostrar como cargo un archivo al repo, así que si se clonan el repo, tendrían 2 archivos y no uno, como se ve en las imágenes. Para hacer de cuenta que estamos trabajando desde otra PC, el push lo voy a hacer desde otra carpeta (o sea, cloné dos veces el repo en mi PC).
+**Nota**: a modo ilustratico, voy a mostrar como cargo un archivo al repo, así que si se clonan el repo, tendrían 2 archivos y no uno, como se ve en las imágenes. Para hacer de cuenta que estamos trabajando desde otra PC, el push lo voy a hacer desde otra carpeta (o sea, cloné dos veces el repo en mi PC).
 
 Actualmente, el remote y el repo local están sincronizados, hay la misma cantidad de archivos y además estos archivos son **idénticos**. La ventaja de Git es que nos permite trabajar con código versionado. O sea, que puedo tener dos archivos con el mismo nombre, pero si tiene algunas líneas cambiadas localmente, el remoto y el local no estarían sincronizados. Además, podemos ver en GitHub el código anterior, caso que si se nos rompe todo podemos volver a una versión más antigua, donde todo todavía era lindo!
 
