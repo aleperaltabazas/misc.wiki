@@ -77,7 +77,7 @@ Que no se puede deshacer
 ###### Nota: no sé si se puede deshacer o no, creería que no. Era solo para hacer este chiste.
 
 Un commit es un conjunto de cambios que están listos para hacerse. Un commit puede incluir varias cosas, como agregar archivos, borrar, modificar, etc. La idea del commit es, una vez que terminaste de trabajar (o hiciste un trabajo significativo), tengas un punto, o una línea donde pararte para el futuro. Ya vamos a ver un poquito más adelante las ventajas que tienen los commits.
-Para hacer un commit, tenemos que tener cambios hechos (o sea, al tirar git status tendría que aparecer al menos un (1) archivo en verde), y escribimos `git commit -m "tu mensaje". El mensaje debería contar un poco cuáles son los cambios que se están haciendo.
+Para hacer un commit, tenemos que tener cambios hechos (o sea, al tirar git status tendría que aparecer al menos un (1) archivo en verde), y escribimos `git commit -m "tu mensaje"`. El mensaje debería contar un poco cuáles son los cambios que se están haciendo.
 
 Ya tenemos un commit, ¡ya casi llegamos al push! Un push puede tener varios commits. Una buena práctica es commitear a medida que uno va trabajando, y hace un proceso significativo (agregar una nueva funcionalidad que ande). La ventaja de trabajar de esta manera es que si necesitás deshacer cambios, pero no todos, es más fácil volver a un commit en el cual las cosas andaban. 
 Por ejemplo, hiciste 7 commits, y anda todo perfecto. Empezás a laburar de vuelta, y se te rompe todo. Como sabés que commiteaste, y tus cambios funcionando están guardados, decidís deshacer todos tus últimos cambios (`git reset`).
@@ -116,7 +116,7 @@ hint: (e.g., 'git pull ...') before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-"Ah, claro, me olvidé de pullear", decís. Bueno, entonces tirás un `gt pull`, no big deal. 
+"Ah, claro, me olvidé de pullear", decís. Bueno, entonces tirás un `git pull`, no big deal. 
 
 Estamos en presencia de un merge.
 
@@ -162,7 +162,7 @@ Ahora que ya hicimos todo esto nos va a llevar a nuestro repo, pero como no tien
 
 Desde acá la cosa es bastante simple, es cuestión de copiar y pegar los comandos que dice, de forma secuencial, y listo, creamos un repo que tiene un solo archivo, el README. Ya podemos usar `git clone`, `git push`, etc.
 
-Volviendo a la cajita del README. Si marcamos esta cajita, GitHub ya hace todo este proceso, pero de forma remota, así que en vez de tener que hacer estos pasos, simplemente clonamos el repo (que va a tener un solo archivo, el README). ¿Ventaja de esto? Ahorra 1 minuto de tiempo, ponele, en tipear todo. Además, si creamos un proyecto en esa carpeta, ya tengo un repo preparado para trackear los archivos del proyecto. ¿Desventajas? Si ya tengo un proyecto creado y quiero subirlo a Git, tendría que crear un proyecto nuevo en el repo clonado e importar el viejo (creo que copiar no sirve por unas cuestiones de metadata).
+Volviendo a la cajita del README. Si marcamos esta cajita, GitHub hace todo este proceso, pero de forma remota, así que en vez de tener que hacer estos pasos, simplemente clonamos el repo (que va a tener un solo archivo, el README). ¿Ventaja de esto? Ahorra 1 minuto de tiempo, ponele, en tipear todo. Además, si creamos un proyecto en esa carpeta, ya tengo un repo preparado para trackear los archivos del proyecto. ¿Desventajas? Si ya tengo un proyecto creado y quiero subirlo a Git, tendría que crear un proyecto nuevo en el repo clonado e importar el viejo (creo que copiar no sirve por unas cuestiones de metadata).
 
 # Eso fue todo
 
