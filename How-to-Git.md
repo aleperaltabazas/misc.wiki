@@ -1,5 +1,5 @@
-# Yet, Another Git Guide
-Bienvenidos a la pseudo-guía, ELI5 (Explain Like I'm 5) de Git(Hub)!
+# How to Git
+Bienvenidos a la pseudo-guía de Git(Hub)!
 
 Primero lo primero, hay que bajarse Git (en caso que no sea obvio), que si no lo hicieron, pueden hacerlo desde [acá](https://git-scm.com/), se bajan el x32 o x64, según corresponda a su PC. Una vez que se bajó el ejecutable, lo ejecutan y voila, tienen Git en la PC.
 Obviamente, eso es para Windows. Caso Linux, abrimos una terminal y escribimos `sudo apt-get install git` (y podemos tirar un `sudo apt-get update`, ya que estamos). En Mac... no sé, pero busqué en google y me apareció `brew install git`. Confío en que sea así.
