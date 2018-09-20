@@ -1,8 +1,9 @@
 # How to Git
 Bienvenidos a la pseudo-guía de Git(Hub)!
 
-Primero lo primero, hay que bajarse Git (en caso que no sea obvio), que si no lo hicieron, pueden hacerlo desde [acá](https://git-scm.com/), se bajan el x32 o x64, según corresponda a su PC. Una vez que se bajó el ejecutable, lo ejecutan y voila, tienen Git en la PC.
-Obviamente, eso es para Windows. Caso Linux, abrimos una terminal y escribimos `sudo apt-get install git` (y podemos tirar un `sudo apt-get update`, ya que estamos). En Mac... no sé, pero busqué en google y me apareció `brew install git`. Confío en que sea así.
+Primero lo primero, hay que bajarse Git (en caso que no sea obvio), que si no lo hicieron, pueden hacerlo desde [acá](https://git-scm.com/), se bajan el x32 o x64, según corresponda a su PC. Una vez que se bajó el ejecutable, lo ejecutan y voilà, tienen Git en la PC.
+
+Obviamente, esto es para Windows. Caso Linux, abrimos una terminal y escribimos `sudo apt-get install git` (y podemos tirar un `sudo apt-get update`, ya que estamos). En Mac, `brew install git`. 
 
 ## Índice
 1. [Cómo clonar un repo](#clonar_repo) 
@@ -19,7 +20,7 @@ En fin, para trabajar con Git necesitamos una consola. Para abrirla desde Window
 
 ![](https://i.imgur.com/SdNglB2.png)
 
-esto nos abre una consola, la consola _Bash_, que recibe los comandos Bash<sup>[1](#ref1)</sup>, y, por consecuencia, de Git. Para ver qué comandos hay disponibles se puede hacer `git --help` y chusmear todo, pero lo importante ahora es ver los repositorios. Para eso, escribimos `git remote -v`, que nos indica toooooooooooooodos los remotes que hay en esa carpeta (o nada, si no hay ninguno). ¿Por qué no quiero que haya ningún remote en esta carpeta? Por ahora, para mantener las cosas simples. De mi experiencia personal, se me rompieron las cosas varias veces por tener varios remotes. Si probamos el comando anterior, deberíamos ver algo así:
+Esto nos abre una consola, la consola _Bash_, que recibe los comandos Bash<sup>[1](#ref1)</sup>, y, por consecuencia, de Git. Para ver qué comandos hay disponibles se puede hacer `git --help` y chusmear todo, pero lo importante ahora es ver los repositorios. Para eso, escribimos `git remote -v`, que nos indica toooooooooooooodos los remotes que hay en esa carpeta (o nada, si no hay ninguno). ¿Por qué no quiero que haya ningún remote en esta carpeta? Por ahora, para mantener las cosas simples. De mi experiencia personal, se me rompieron las cosas varias veces por tener varios remotes. Si probamos el comando anterior, deberíamos ver algo así:
 
 ![](https://i.imgur.com/15IWpGp.png)
 
@@ -74,12 +75,12 @@ Que no se puede deshacer
 
 ![](https://thumbs.gfycat.com/ImpureLikableArmadillo-size_restricted.gif)
 
-###### Nota: no sé si se puede deshacer o no, creería que no. Era solo para hacer este chiste.
+###### técnicamente sí se puede deshacer, pero no vamos a ver cómo ¯\_(ツ)_/¯
 
 Un commit es un conjunto de cambios que están listos para hacerse. Un commit puede incluir varias cosas, como agregar archivos, borrar, modificar, etc. La idea del commit es, una vez que terminaste de trabajar (o hiciste un trabajo significativo), tengas un punto, o una línea donde pararte para el futuro. Ya vamos a ver un poquito más adelante las ventajas que tienen los commits.
 Para hacer un commit, tenemos que tener cambios hechos (o sea, al tirar git status tendría que aparecer al menos un (1) archivo en verde), y escribimos `git commit -m "tu mensaje"`. El mensaje debería contar un poco cuáles son los cambios que se están haciendo.
 
-Ya tenemos un commit, ¡ya casi llegamos al push! Un push puede tener varios commits. Una buena práctica es commitear a medida que uno va trabajando, y hace un proceso significativo (agregar una nueva funcionalidad que ande). La ventaja de trabajar de esta manera es que si necesitás deshacer cambios, pero no todos, es más fácil volver a un commit en el cual las cosas andaban. 
+Ya tenemos un commit, ya casi llegamos al push! Un push puede tener varios commits. Una buena práctica es commitear a medida que uno va trabajando, y hace un proceso significativo (agregar una nueva funcionalidad que ande). La ventaja de trabajar de esta manera es que si necesitás deshacer cambios, pero no todos, es más fácil volver a un commit en el cual las cosas andaban. 
 Por ejemplo, hiciste 7 commits, y anda todo perfecto. Empezás a laburar de vuelta, y se te rompe todo. Como sabés que commiteaste, y tus cambios funcionando están guardados, decidís deshacer todos tus últimos cambios (`git reset`).
 Ahora, si no hacías esos 7 commits, y trabajabas todo de una haciendo solo un commit, llegaste a desarrollar lo mismo funcionando, y de repente se te rompe. Si usas el reset, perdiste _todos_ tus cambios. Si no, tenés que volverte loco tratando de arreglar y/o borrar las cosas nuevas sin saber exactamente dónde, cómo y por qué rompe. Y te pones a putear porque tenés que hacer todo de vuelta.
 
@@ -116,7 +117,7 @@ hint: (e.g., 'git pull ...') before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-"Ah, claro, me olvidé de pullear", decís. Bueno, entonces tirás un `git pull`, no big deal. 
+"Ah, claro, me olvidé de pullear", decís. "Tiro un `git pull`, no pasa nada". 
 
 Estamos en presencia de un merge.
 
@@ -162,7 +163,7 @@ Ahora que ya hicimos todo esto nos va a llevar a nuestro repo, pero como no tien
 
 Desde acá la cosa es bastante simple, es cuestión de copiar y pegar los comandos que dice, de forma secuencial, y listo, creamos un repo que tiene un solo archivo, el README. Ya podemos usar `git clone`, `git push`, etc.
 
-Volviendo a la cajita del README. Si marcamos esta cajita, GitHub hace todo este proceso, pero de forma remota, así que en vez de tener que hacer estos pasos, simplemente clonamos el repo (que va a tener un solo archivo, el README). ¿Ventaja de esto? Ahorra 1 minuto de tiempo, ponele, en tipear todo. Además, si creamos un proyecto en esa carpeta, ya tengo un repo preparado para trackear los archivos del proyecto. ¿Desventajas? Si ya tengo un proyecto creado y quiero subirlo a Git, tendría que crear un proyecto nuevo en el repo clonado e importar el viejo (creo que copiar no sirve por unas cuestiones de metadata).
+Volviendo a la cajita del README. Si marcamos esta cajita, GitHub hace todo este proceso, pero de forma remota, así que en vez de tener que hacer estos pasos, simplemente clonamos el repo (que va a tener un solo archivo, el README). ¿Ventaja de esto? Ahorra 1 minuto de tiempo, como mucho, en tipear todo. Además, si creamos un proyecto en esa carpeta, ya tengo un repo preparado para trackear los archivos del proyecto. ¿Desventajas? Si ya tengo un proyecto creado y quiero subirlo a Git, tendría que crear un proyecto nuevo en el repo clonado e importar el viejo (creo que copiar no sirve por unas cuestiones de metadata).
 
 # Eso fue todo
 
